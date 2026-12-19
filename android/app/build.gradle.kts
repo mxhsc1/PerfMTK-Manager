@@ -8,9 +8,25 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Release signing comes from android/local.properties (storeFile, storePassword, keyAlias,
+// keyPassword) or, for CI, from PERFMTK_STORE_FILE / PERFMTK_STORE_PASSWORD / PERFMTK_KEY_ALIAS /
+// PERFMTK_KEY_PASSWORD. Without them the release build is signed with the debug key so that
+// `flutter build apk --release` still works (such a build can't update an app signed with another key).
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("local.properties")
-keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+if (keystorePropertiesFile.exists()) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+}
+
+fun signingValue(property: String, envName: String): String? =
+    (keystoreProperties.getProperty(property) ?: System.getenv(envName))?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingValue("storeFile", "PERFMTK_STORE_FILE")
+val releaseStorePassword = signingValue("storePassword", "PERFMTK_STORE_PASSWORD")
+val releaseKeyAlias = signingValue("keyAlias", "PERFMTK_KEY_ALIAS")
+val releaseKeyPassword = signingValue("keyPassword", "PERFMTK_KEY_PASSWORD")
+val hasReleaseSigning = releaseStoreFile != null && releaseStorePassword != null &&
+    releaseKeyAlias != null && releaseKeyPassword != null
 
 android {
     namespace = "com.perfmtk.manager"
@@ -38,17 +54,23 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = file(keystoreProperties.getProperty("storeFile"))
-            storePassword = keystoreProperties.getProperty("storePassword")
-            keyAlias = keystoreProperties.getProperty("keyAlias")
-            keyPassword = keystoreProperties.getProperty("keyPassword")
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

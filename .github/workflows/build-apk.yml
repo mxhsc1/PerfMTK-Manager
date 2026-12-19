@@ -1,0 +1,73 @@
+name: Build APK
+
+# Run it from the Actions tab (Run workflow) or push a tag such as v9.1.0.
+# Needs the repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD,
+# so every build is signed with the same key and can update the previous one.
+# (flutter analyze / flutter test run in ci.yml on every push.)
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Secret $v is not set (Settings > Secrets and variables > Actions)."
+              exit 1
+            fi
+          done
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "PERFMTK_STORE_FILE=$RUNNER_TEMP/release.jks"
+            echo "PERFMTK_STORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "PERFMTK_KEY_ALIAS=$KEY_ALIAS"
+            echo "PERFMTK_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - run: flutter pub get
+      - run: flutter build apk --release --split-per-abi
+
+      - name: Name the APKs
+        run: |
+          ref="${GITHUB_REF_NAME//\//-}"
+          for f in build/app/outputs/flutter-apk/app-*-release.apk; do
+            abi="${f##*/app-}"; abi="${abi%-release.apk}"
+            mv "$f" "build/app/outputs/flutter-apk/PerfMTK-Manager-${ref}-${abi}.apk"
+          done
+          ls -l build/app/outputs/flutter-apk/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PerfMTK-Manager-apk
+          path: build/app/outputs/flutter-apk/PerfMTK-Manager-*.apk
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/PerfMTK-Manager-*.apk
