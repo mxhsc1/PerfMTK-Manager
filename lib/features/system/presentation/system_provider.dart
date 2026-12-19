@@ -9,12 +9,12 @@ import 'package:manager/features/system/data/system_repository.dart';
 import 'package:manager/features/system/data/telemetry_stream_service.dart';
 import 'package:manager/features/app_profiles/presentation/config_repository_provider.dart';
 
-/// Provider del repositorio del sistema
+/// System repository provider
 final systemRepositoryProvider = Provider<SystemRepository>((ref) {
   return SystemRepositoryImpl(gateway: ref.watch(daemonGatewayProvider));
 });
 
-/// Provider del servicio de streaming persistente de telemetría (Zero-Fork).
+/// Persistent telemetry streaming service provider (Zero-Fork).
 final telemetryStreamServiceProvider = Provider<TelemetryStreamService>((ref) {
   final service = TelemetryStreamService(
     intervalMs: 2000,
@@ -92,7 +92,7 @@ final systemSettleGraceProvider = Provider<Duration>(
   (ref) => const Duration(seconds: 2),
 );
 
-/// Provider del estado del sistema (perfil activo + telemetría + estado térmico + bypass).
+/// System state provider (active profile + telemetry + thermal state + bypass).
 final systemStateProvider =
     AsyncNotifierProvider<SystemStateNotifier, SystemState>(
       SystemStateNotifier.new,
@@ -189,7 +189,7 @@ class SystemStateNotifier extends AsyncNotifier<SystemState> {
     }
   }
 
-  /// Aplica un perfil al sistema con actualización optimista inmediata.
+  /// Applies a profile to the system with an immediate optimistic update.
   Future<void> setProfile(ProfileType profile) => _perform(
     SystemAction.profile,
     (s) => s.copyWith(currentProfile: profile),
@@ -199,14 +199,14 @@ class SystemStateNotifier extends AsyncNotifier<SystemState> {
     },
   );
 
-  /// Aplica el estado térmico al sistema con actualización optimista inmediata.
+  /// Applies the thermal state to the system with an immediate optimistic update.
   Future<void> setThermalState(ThermalState thermalState) => _perform(
     SystemAction.thermal,
     (s) => s.copyWith(thermalState: thermalState),
     () => _repository.setThermal(thermalState),
   );
 
-  /// Activa o desactiva el Smart Fast Charge Bypass con actualización optimista inmediata.
+  /// Enables or disables Smart Fast Charge Bypass with an immediate optimistic update.
   Future<void> setChargeBypass(bool enabled) => _perform(
     SystemAction.chargeBypass,
     (s) => s.copyWith(
@@ -216,24 +216,24 @@ class SystemStateNotifier extends AsyncNotifier<SystemState> {
     () => _repository.setChargeBypass(enabled),
   );
 
-  /// Activa o desactiva el Battery Care con un límite porcentual (actualización optimista).
+  /// Enables or disables Battery Care with a percentage limit (optimistic update).
   Future<void> setBatteryCare(bool enabled, int limitPct) => _perform(
     SystemAction.batteryCare,
     (s) => s.copyWith(batteryCareEnabled: enabled, batteryCareLimitPct: limitPct),
     () => _repository.setBatteryCare(enabled, limitPct),
   );
 
-  /// Regula el límite de corriente de carga en mA con actualización optimista inmediata (0 = Turbo).
+  /// Sets the charge current limit in mA with an immediate optimistic update (0 = Turbo).
   Future<void> setChargeCurrentLimit(int ma) => _perform(
     SystemAction.chargeCurrentLimit,
     (s) => s.copyWith(chargeCurrentLimitMa: ma),
     () => _repository.setChargeCurrentLimit(ma),
   );
 
-  /// Recarga el estado del sistema (pull-to-refresh, vuelta a primer plano).
+  /// Reloads the system state (pull-to-refresh, return to foreground).
   ///
-  /// Con datos ya cargados no se pasa por `AsyncLoading`, de modo que la UI no
-  /// parpadea con un spinner; solo se muestra la carga si aún no hay datos.
+  /// With data already loaded it does not go through `AsyncLoading`, so the UI does not
+  /// flash a spinner; loading is only shown when there is no data yet.
   Future<void> refresh() async {
     if (!state.hasValue) state = const AsyncLoading();
     try {
@@ -246,27 +246,27 @@ class SystemStateNotifier extends AsyncNotifier<SystemState> {
   }
 }
 
-/// Perfil activo actual (null mientras carga o en error)
+/// Current active profile (null while loading or on error)
 final currentProfileProvider = Provider<ProfileType?>((ref) {
   return ref.watch(systemStateProvider).value?.currentProfile;
 });
 
-/// Estado térmico actual (null mientras carga o en error)
+/// Current thermal state (null while loading or on error)
 final currentThermalProvider = Provider<ThermalState?>((ref) {
   return ref.watch(systemStateProvider).value?.thermalState;
 });
 
-/// Estado del bypass de carga actual (null mientras carga o en error)
+/// Current charge bypass state (null while loading or on error)
 final currentChargeBypassProvider = Provider<bool?>((ref) {
   return ref.watch(systemStateProvider).value?.chargeBypass;
 });
 
-/// Estado de Battery Care actual (null mientras carga o en error)
+/// Current Battery Care state (null while loading or on error)
 final currentBatteryCareProvider = Provider<bool?>((ref) {
   return ref.watch(systemStateProvider).value?.batteryCareEnabled;
 });
 
-/// Límite de corriente de carga configurado (null mientras carga o en error)
+/// Configured charge current limit (null while loading or on error)
 final currentChargeCurrentLimitProvider = Provider<int?>((ref) {
   return ref.watch(systemStateProvider).value?.chargeCurrentLimitMa;
 });

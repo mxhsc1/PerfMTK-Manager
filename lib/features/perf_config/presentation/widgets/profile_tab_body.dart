@@ -652,18 +652,18 @@ class _ProfileTabBodyState extends ConsumerState<ProfileTabBody>
     sections.add(const SizedBox(height: AppConstants.spacing8));
     sections.add(
       TouchCard(
-        gameMode: config.touch.gameMode,
-        thpSmooth: config.touch.thpSmooth,
+        increasedTouch: config.touch.increasedTouch,
+        maxTouch: config.touch.maxTouch,
         color: profileColor,
         onChanged: ({
-          required bool gameMode,
-          required bool thpSmooth,
+          required bool increasedTouch,
+          required bool maxTouch,
         }) {
           notifier.update(
             config.copyWith(
               touch: config.touch.copyWith(
-                gameMode: gameMode,
-                thpSmooth: thpSmooth,
+                increasedTouch: increasedTouch,
+                maxTouch: maxTouch,
               ),
             ),
           );

@@ -25,7 +25,7 @@ class AppTheme {
   static const Color _darkSurfaceVariant = Color(0xFF1E1E22);
   static const Color _darkSurfaceHighest = Color(0xFF252528);
 
-  // ── Tipografía ─────────────────────────────────────────────────────────────
+  // ── Typography ─────────────────────────────────────────────────────────────
   static TextTheme _buildTextTheme(Color onSurface) {
     return TextTheme(
         displayLarge: TextStyle(color: onSurface, fontWeight: FontWeight.w700, letterSpacing: -1.5),

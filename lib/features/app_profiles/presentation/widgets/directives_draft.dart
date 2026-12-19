@@ -10,7 +10,8 @@ class DirectivesDraft {
     : gbe = source?.gbe == 1,
       chargeBypass = source?.chargeBypass == true,
       disableThermal = source?.disableThermal == true,
-      touchGameMode = source?.touchGameMode == true,
+      increasedTouch = source?.increasedTouch == true,
+      maxTouch = source?.maxTouch == true,
       renderBoost = source?.renderBoost == 1,
       gentleCharge = source?.gentleCharge,
       fps = source?.fps;
@@ -18,7 +19,8 @@ class DirectivesDraft {
   bool gbe;
   bool chargeBypass;
   bool disableThermal;
-  bool touchGameMode;
+  bool increasedTouch;
+  bool maxTouch;
   bool renderBoost;
   int? gentleCharge;
   int? fps;
@@ -28,7 +30,8 @@ class DirectivesDraft {
         gbe,
         chargeBypass,
         disableThermal,
-        touchGameMode,
+        increasedTouch,
+        maxTouch,
         renderBoost,
         gentleCharge != null,
         fps != null,
@@ -38,7 +41,8 @@ class DirectivesDraft {
     gbe = false;
     chargeBypass = false;
     disableThermal = false;
-    touchGameMode = false;
+    increasedTouch = false;
+    maxTouch = false;
     renderBoost = false;
     gentleCharge = null;
     fps = null;
@@ -49,7 +53,8 @@ class DirectivesDraft {
     gbe: gbe ? 1 : null,
     chargeBypass: chargeBypass ? true : null,
     disableThermal: disableThermal ? true : null,
-    touchGameMode: touchGameMode ? true : null,
+    increasedTouch: increasedTouch ? true : null,
+    maxTouch: maxTouch ? true : null,
     dramMin: base?.dramMin,
     uclampMax: base?.uclampMax,
     gentleCharge: gentleCharge,

@@ -80,7 +80,7 @@ class ChargeBypassTileService : TileService() {
 
         tile.label = "Charge Bypass"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.subtitle = if (active) "Bypass Activo" else "Estándar"
+            tile.subtitle = if (active) "Bypass Active" else "Standard"
         }
 
         tile.state = if (active) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE

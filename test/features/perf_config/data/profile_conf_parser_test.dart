@@ -89,8 +89,10 @@ MGLRU_MIN_TTL_MS=1000
 COMPACTION_PROACTIVENESS=20
 
 [TOUCH]
-GAME_MODE=true
-THP_SMOOTH=true
+GAME_MODE=false
+THP_SMOOTH=false
+INCREASED_TOUCH=true
+MAX_TOUCH=true
 TOUCH_DOWN_THRESHOLD=10
 TOUCH_MOVE_THRESHOLD=20
 ''';
@@ -173,8 +175,8 @@ TOUCH_MOVE_THRESHOLD=20
       expect(config.vm.compactionProactiveness, equals(20));
 
       // TOUCH
-      expect(config.touch.gameMode, isTrue);
-      expect(config.touch.thpSmooth, isTrue);
+      expect(config.touch.increasedTouch, isTrue);
+      expect(config.touch.maxTouch, isTrue);
       expect(config.touch.touchDownThreshold, equals(10));
       expect(config.touch.touchMoveThreshold, equals(20));
     });
@@ -209,8 +211,8 @@ TOUCH_MOVE_THRESHOLD=20
       expect(serialized.contains('[THERMAL_GUARDIAN]'), isFalse);
       expect(reloaded.vm.swappiness, equals(config.vm.swappiness));
       expect(reloaded.vm.mglruMinTtlMs, equals(config.vm.mglruMinTtlMs));
-      expect(reloaded.touch.gameMode, equals(config.touch.gameMode));
-      expect(reloaded.touch.thpSmooth, equals(config.touch.thpSmooth));
+      expect(reloaded.touch.increasedTouch, equals(config.touch.increasedTouch));
+      expect(reloaded.touch.maxTouch, equals(config.touch.maxTouch));
       expect(reloaded.touch.touchDownThreshold, equals(config.touch.touchDownThreshold));
       expect(reloaded.touch.touchMoveThreshold, equals(config.touch.touchMoveThreshold));
     });
@@ -344,6 +346,36 @@ SENSOR_BOOST=true
       expect(serialized, contains('COMPACTION_PROACTIVENESS=0'));
       expect(serialized, contains('VFS_CACHE_PRESSURE=50'));
       expect(serialized, contains('SENSOR_BOOST=true'));
+    });
+
+    test('old GAME_MODE counts as Increased Touch Response when the new key is missing', () {
+      const legacy = '''
+[TOUCH]
+GAME_MODE=true
+THP_SMOOTH=true
+''';
+      final config = ProfileConfParser.parse(legacy);
+      expect(config.touch.increasedTouch, isTrue);
+      expect(config.touch.maxTouch, isFalse);
+
+      // saving moves the state to the new keys and keeps the daemon's own game mode / THP smoothing off
+      final serialized = ProfileConfParser.serialize(ProfileType.balanced, config);
+      expect(serialized, contains('GAME_MODE=false'));
+      expect(serialized, contains('THP_SMOOTH=false'));
+      expect(serialized, contains('INCREASED_TOUCH=true'));
+      expect(serialized, contains('MAX_TOUCH=false'));
+    });
+
+    test('INCREASED_TOUCH wins over the old GAME_MODE key', () {
+      const mixed = '''
+[TOUCH]
+GAME_MODE=true
+INCREASED_TOUCH=false
+MAX_TOUCH=true
+''';
+      final config = ProfileConfParser.parse(mixed);
+      expect(config.touch.increasedTouch, isFalse);
+      expect(config.touch.maxTouch, isTrue);
     });
   });
 }

@@ -130,7 +130,7 @@ class _BatteryScreenState extends ConsumerState<BatteryScreen> {
                   ),
                   const SizedBox(height: AppConstants.spacing20),
 
-                  // ── 5. Control Térmico del Sistema (mi_thermald) ────────
+                  // ── 5. System thermal control (mi_thermald) ────────
                   ThermalSwitch(
                     key: const ValueKey('battery_screen_thermal_switch'),
                     isEnabled: state.thermalState == ThermalState.enabled,

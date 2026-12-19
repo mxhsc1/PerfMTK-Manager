@@ -152,7 +152,7 @@ class PerfColors extends ThemeExtension<PerfColors> {
     return accent;
   }
 
-  /// Temperature severity color (Â°C).
+  /// Temperature severity color (°C).
   Color tempColor(double celsius) {
     if (celsius >= 70.0) return hot;
     if (celsius >= 55.0) return warm;

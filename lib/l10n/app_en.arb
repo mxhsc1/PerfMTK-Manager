@@ -298,11 +298,6 @@
   "tgStepSummary2": "2 steps (-24%)",
   "tgStepSummary3": "3 steps (-36%)",
   "touchBoosterTitle": "Touch Booster",
-  "touchBoosterSubtitle": "480Hz polling rate & CPU affinity",
-  "touchGameMode": "Gaming Mode & 480Hz Rate",
-  "touchGameModeDesc": "Unlocks digitizer polling rate to 480Hz/2160Hz via hardware ioctl",
-  "touchThpSmooth": "Host Processing Smoothing",
-  "touchThpSmoothDesc": "Enables touch_thp_smooth driver filter for precise gesture tracking",
   "touchPinThreads": "Pin Touch Threads to Big Cores",
   "touchPinThreadsDesc": "Pins touch IRQ and InputReader/Dispatcher to Big Cores (Leave OFF for heavy games to prevent thread contention)",
   "touchBadge": "Touch",
@@ -456,5 +451,159 @@
   },
   "temperature": "Temperature",
   "storedEnergy": "Stored Energy",
-  "refresh": "Refresh"
+  "refresh": "Refresh",
+  "touchIncreasedTitle": "Increased Touch Response",
+  "touchIncreasedDesc": "Unlocks 480hz/2160hz touch response via direct and game turbo paths",
+  "touchMaxTitle": "Max Touch Response",
+  "touchMaxDesc": "Unlocks maximum touch response via xiaomi touchfeature paths",
+  "networking": "Networking",
+  "networkTweaks": "Network tweaks",
+  "networkTweaksSubtitle": "Networking settings",
+  "networkTweaksOn": "On",
+  "networkTweaksOff": "Off",
+  "networkTweaksOnDesc": "Turn network optimizations on",
+  "networkTweaksOffDesc": "Turn network optimizations off",
+  "networkTweaksFailed": "Could not change network tweaks",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryConditionExcellent": "Excellent condition",
+  "batteryConditionGood": "Good condition",
+  "batteryConditionModerate": "Moderate wear",
+  "batteryConditionHeavy": "Significant wear",
+  "batteryCycleNew": "New",
+  "batteryCycleExcellent": "Excellent",
+  "batteryCycleNormal": "Normal",
+  "batteryCycleHeavy": "Heavy use",
+  "batteryDesignBadge": "Design",
+  "chargePresetTurboDesc": "67W Unlimited",
+  "chargePresetFast": "Fast",
+  "chargePresetBalanced": "Balanced",
+  "chargePresetNight": "Night",
+  "batteryStatusFastCharge": "Fast Charge",
+  "batteryStatusCareProtected": "Charge Protected ({pct}%)",
+  "@batteryStatusCareProtected": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryStatusCharging": "Charging",
+  "batteryStatusCharged": "Charged (100%)",
+  "batteryStatusDischarging": "Discharging",
+  "batteryMetricCharge": "Charge",
+  "batteryMetricDraw": "Draw",
+  "bypassBannerHardware": "Direct power from the cable (Bypass active). The cell is resting.",
+  "bypassBannerFastCharge": "Fast charging in games is active (thermal limit overridden).",
+  "careSuspendedBanner": "Charging suspended to protect battery health ({pct}% reached).",
+  "@careSuspendedBanner": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryFullBanner": "Battery fully charged (100%)",
+  "etaToCutoffHm": "~{hours}h {minutes}m until cut-off ({pct}%)",
+  "@etaToCutoffHm": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "etaToCutoffMin": "~{minutes} min until cut-off ({pct}%)",
+  "@etaToCutoffMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "etaToHundredHm": "~{hours}h {minutes}m to 100%",
+  "@etaToHundredHm": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "etaToHundredMin": "~{minutes} min to 100%",
+  "@etaToHundredMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "etaToFullHm": "~{hours}h {minutes}m to full charge",
+  "@etaToFullHm": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "etaToFullMin": "~{minutes} min to full charge",
+  "@etaToFullMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "runtimeLeftHm": "~{hours} h {minutes} m of battery left",
+  "@runtimeLeftHm": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "runtimeLeftMin": "~{minutes} m of battery left",
+  "@runtimeLeftMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryDrawMa": "Draw: {ma} mA",
+  "@batteryDrawMa": {
+    "placeholders": {
+      "ma": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryIdleBanner": "Battery idle / minimal drain",
+  "thermalProtectionActive": "OEM Thermal Protection Active",
+  "thermalThrottlingDisabled": "Throttling Disabled (Max Performance)",
+  "thermalProtectionActiveDesc": "The system thermal services (mi_thermald) regulate temperature. If the device heats up, they will limit charging speed, brightness or FPS.",
+  "thermalThrottlingDisabledDesc": "System thermal services disabled. Prevents forced FPS drops and allows the maximum charge rate without software thermal throttling.",
+  "chargePresetTurbo": "Turbo / Max"
 }

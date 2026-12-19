@@ -534,11 +534,24 @@ class _ProfileSelectionSheetState extends State<ProfileSelectionSheet> {
             context: context,
             icon: Icons.touch_app_rounded,
             iconColor: AppPalette.neonCyan,
-            title: context.l10n.touchBoosterTitle,
-            subtitle: context.l10n.touchBoosterSubtitle,
-            value: _draft.touchGameMode,
+            title: context.l10n.touchIncreasedTitle,
+            subtitle: context.l10n.touchIncreasedDesc,
+            value: _draft.increasedTouch,
             onChanged: (v) {
-              setState(() => _draft.touchGameMode = v);
+              setState(() => _draft.increasedTouch = v);
+              _apply(_selectedProfile);
+            },
+          ),
+          const SizedBox(height: 8),
+          _buildDirectiveRow(
+            context: context,
+            icon: Icons.ads_click_rounded,
+            iconColor: AppPalette.neonCyan,
+            title: context.l10n.touchMaxTitle,
+            subtitle: context.l10n.touchMaxDesc,
+            value: _draft.maxTouch,
+            onChanged: (v) {
+              setState(() => _draft.maxTouch = v);
               _apply(_selectedProfile);
             },
           ),

@@ -10,7 +10,8 @@ class AppDirectives {
   final int? renderBoost; // 0 = off, 1 = on
   final int? fps; // e.g. 60, 90, 120
   final bool? disableThermal; // true = thermal off, false = thermal on
-  final bool? touchGameMode; // true = game mode (480Hz + pin), false = default
+  final bool? increasedTouch; // true = Increased Touch Response (inctouch=on)
+  final bool? maxTouch; // true = Max Touch Response (maxtouch=on)
 
   const AppDirectives({
     this.gbe,
@@ -21,7 +22,8 @@ class AppDirectives {
     this.renderBoost,
     this.fps,
     this.disableThermal,
-    this.touchGameMode,
+    this.increasedTouch,
+    this.maxTouch,
   });
 
   bool get isEmpty =>
@@ -33,7 +35,8 @@ class AppDirectives {
       renderBoost == null &&
       fps == null &&
       disableThermal == null &&
-      touchGameMode == null;
+      increasedTouch == null &&
+      maxTouch == null;
 
   bool get isNotEmpty => !isEmpty;
 
@@ -54,8 +57,10 @@ class AppDirectives {
     bool clearFps = false,
     bool? disableThermal,
     bool clearDisableThermal = false,
-    bool? touchGameMode,
-    bool clearTouchGameMode = false,
+    bool? increasedTouch,
+    bool clearIncreasedTouch = false,
+    bool? maxTouch,
+    bool clearMaxTouch = false,
   }) {
     return AppDirectives(
       gbe: clearGbe ? null : (gbe ?? this.gbe),
@@ -70,8 +75,9 @@ class AppDirectives {
       fps: clearFps ? null : (fps ?? this.fps),
       disableThermal:
           clearDisableThermal ? null : (disableThermal ?? this.disableThermal),
-      touchGameMode:
-          clearTouchGameMode ? null : (touchGameMode ?? this.touchGameMode),
+      increasedTouch:
+          clearIncreasedTouch ? null : (increasedTouch ?? this.increasedTouch),
+      maxTouch: clearMaxTouch ? null : (maxTouch ?? this.maxTouch),
     );
   }
 
@@ -85,7 +91,8 @@ class AppDirectives {
     int? renderBoost;
     int? fps;
     bool? disableThermal;
-    bool? touchGameMode;
+    bool? increasedTouch;
+    bool? maxTouch;
 
     for (final part in parts) {
       final eq = part.indexOf('=');
@@ -111,8 +118,11 @@ class AppDirectives {
         disableThermal = (v == 'off' || v == '0' || v == 'disable' || v == 'disabled');
       } else if (k == 'disable_thermal') {
         disableThermal = (v == 'true' || v == '1' || v == 'on');
-      } else if (k == 'touch' || k == 'touch_boost') {
-        touchGameMode = (v == 'game' || v == 'on' || v == '1' || v == 'true');
+      } else if (k == 'inctouch' || k == 'touch' || k == 'touch_boost') {
+        // `touch=game` is the old spelling of `inctouch=on`
+        increasedTouch = (v == 'game' || v == 'on' || v == '1' || v == 'true');
+      } else if (k == 'maxtouch') {
+        maxTouch = (v == 'on' || v == '1' || v == 'true');
       }
     }
 
@@ -125,7 +135,8 @@ class AppDirectives {
       renderBoost: renderBoost,
       fps: fps,
       disableThermal: disableThermal,
-      touchGameMode: touchGameMode,
+      increasedTouch: increasedTouch,
+      maxTouch: maxTouch,
     );
   }
 
@@ -144,8 +155,11 @@ class AppDirectives {
     if (disableThermal != null) {
       list.add('thermal=${disableThermal! ? 'off' : 'on'}');
     }
-    if (touchGameMode != null) {
-      list.add('touch=${touchGameMode! ? 'game' : 'default'}');
+    if (increasedTouch != null) {
+      list.add('inctouch=${increasedTouch! ? 'on' : 'off'}');
+    }
+    if (maxTouch != null) {
+      list.add('maxtouch=${maxTouch! ? 'on' : 'off'}');
     }
     if (list.isEmpty) return '';
     return ';${list.join(';')}';

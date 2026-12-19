@@ -780,23 +780,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get touchBoosterTitle => 'Touch Booster';
 
   @override
-  String get touchBoosterSubtitle => '480Hz polling rate & CPU affinity';
-
-  @override
-  String get touchGameMode => 'Gaming Mode & 480Hz Rate';
-
-  @override
-  String get touchGameModeDesc =>
-      'Unlocks digitizer polling rate to 480Hz/2160Hz via hardware ioctl';
-
-  @override
-  String get touchThpSmooth => 'Host Processing Smoothing';
-
-  @override
-  String get touchThpSmoothDesc =>
-      'Enables touch_thp_smooth driver filter for precise gesture tracking';
-
-  @override
   String get touchPinThreads => 'Pin Touch Threads to Big Cores';
 
   @override
@@ -1231,4 +1214,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refresh => 'Refresh';
+
+  @override
+  String get touchIncreasedTitle => 'Increased Touch Response';
+
+  @override
+  String get touchIncreasedDesc =>
+      'Unlocks 480hz/2160hz touch response via direct and game turbo paths';
+
+  @override
+  String get touchMaxTitle => 'Max Touch Response';
+
+  @override
+  String get touchMaxDesc =>
+      'Unlocks maximum touch response via xiaomi touchfeature paths';
+
+  @override
+  String get networking => 'Networking';
+
+  @override
+  String get networkTweaks => 'Network tweaks';
+
+  @override
+  String get networkTweaksSubtitle => 'Networking settings';
+
+  @override
+  String get networkTweaksOn => 'On';
+
+  @override
+  String get networkTweaksOff => 'Off';
+
+  @override
+  String get networkTweaksOnDesc => 'Turn network optimizations on';
+
+  @override
+  String get networkTweaksOffDesc => 'Turn network optimizations off';
+
+  @override
+  String get networkTweaksFailed => 'Could not change network tweaks';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get batteryConditionExcellent => 'Excellent condition';
+
+  @override
+  String get batteryConditionGood => 'Good condition';
+
+  @override
+  String get batteryConditionModerate => 'Moderate wear';
+
+  @override
+  String get batteryConditionHeavy => 'Significant wear';
+
+  @override
+  String get batteryCycleNew => 'New';
+
+  @override
+  String get batteryCycleExcellent => 'Excellent';
+
+  @override
+  String get batteryCycleNormal => 'Normal';
+
+  @override
+  String get batteryCycleHeavy => 'Heavy use';
+
+  @override
+  String get batteryDesignBadge => 'Design';
+
+  @override
+  String get chargePresetTurboDesc => '67W Unlimited';
+
+  @override
+  String get chargePresetFast => 'Fast';
+
+  @override
+  String get chargePresetBalanced => 'Balanced';
+
+  @override
+  String get chargePresetNight => 'Night';
+
+  @override
+  String get batteryStatusFastCharge => 'Fast Charge';
+
+  @override
+  String batteryStatusCareProtected(String pct) {
+    return 'Charge Protected ($pct%)';
+  }
+
+  @override
+  String get batteryStatusCharging => 'Charging';
+
+  @override
+  String get batteryStatusCharged => 'Charged (100%)';
+
+  @override
+  String get batteryStatusDischarging => 'Discharging';
+
+  @override
+  String get batteryMetricCharge => 'Charge';
+
+  @override
+  String get batteryMetricDraw => 'Draw';
+
+  @override
+  String get bypassBannerHardware =>
+      'Direct power from the cable (Bypass active). The cell is resting.';
+
+  @override
+  String get bypassBannerFastCharge =>
+      'Fast charging in games is active (thermal limit overridden).';
+
+  @override
+  String careSuspendedBanner(String pct) {
+    return 'Charging suspended to protect battery health ($pct% reached).';
+  }
+
+  @override
+  String get batteryFullBanner => 'Battery fully charged (100%)';
+
+  @override
+  String etaToCutoffHm(String hours, String minutes, String pct) {
+    return '~$hoursh $minutesm until cut-off ($pct%)';
+  }
+
+  @override
+  String etaToCutoffMin(String minutes, String pct) {
+    return '~$minutes min until cut-off ($pct%)';
+  }
+
+  @override
+  String etaToHundredHm(String hours, String minutes) {
+    return '~$hoursh $minutesm to 100%';
+  }
+
+  @override
+  String etaToHundredMin(String minutes) {
+    return '~$minutes min to 100%';
+  }
+
+  @override
+  String etaToFullHm(String hours, String minutes) {
+    return '~$hoursh $minutesm to full charge';
+  }
+
+  @override
+  String etaToFullMin(String minutes) {
+    return '~$minutes min to full charge';
+  }
+
+  @override
+  String runtimeLeftHm(String hours, String minutes) {
+    return '~$hours h $minutes m of battery left';
+  }
+
+  @override
+  String runtimeLeftMin(String minutes) {
+    return '~$minutes m of battery left';
+  }
+
+  @override
+  String batteryDrawMa(String ma) {
+    return 'Draw: $ma mA';
+  }
+
+  @override
+  String get batteryIdleBanner => 'Battery idle / minimal drain';
+
+  @override
+  String get thermalProtectionActive => 'OEM Thermal Protection Active';
+
+  @override
+  String get thermalThrottlingDisabled =>
+      'Throttling Disabled (Max Performance)';
+
+  @override
+  String get thermalProtectionActiveDesc =>
+      'The system thermal services (mi_thermald) regulate temperature. If the device heats up, they will limit charging speed, brightness or FPS.';
+
+  @override
+  String get thermalThrottlingDisabledDesc =>
+      'System thermal services disabled. Prevents forced FPS drops and allows the maximum charge rate without software thermal throttling.';
+
+  @override
+  String get chargePresetTurbo => 'Turbo / Max';
 }

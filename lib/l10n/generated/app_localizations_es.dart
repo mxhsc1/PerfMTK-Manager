@@ -786,23 +786,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get touchBoosterTitle => 'Acelerador Táctil';
 
   @override
-  String get touchBoosterSubtitle => 'Muestreo a 480Hz y afinidad de CPU';
-
-  @override
-  String get touchGameMode => 'Modo Gaming y Tasa a 480Hz';
-
-  @override
-  String get touchGameModeDesc =>
-      'Desbloquea el muestreo del digitalizador a 480Hz/2160Hz vía ioctl de hardware';
-
-  @override
-  String get touchThpSmooth => 'Suavizado THP del Host';
-
-  @override
-  String get touchThpSmoothDesc =>
-      'Activa el filtro touch_thp_smooth para seguimiento preciso de gestos';
-
-  @override
   String get touchPinThreads => 'Anclar Hilos Táctiles a Núcleos Big';
 
   @override
@@ -1240,4 +1223,191 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refresh => 'Actualizar';
+
+  @override
+  String get touchIncreasedTitle => 'Respuesta Táctil Aumentada';
+
+  @override
+  String get touchIncreasedDesc =>
+      'Desbloquea la respuesta táctil de 480hz/2160hz mediante las rutas directa y de game turbo';
+
+  @override
+  String get touchMaxTitle => 'Respuesta Táctil Máxima';
+
+  @override
+  String get touchMaxDesc =>
+      'Desbloquea la respuesta táctil máxima mediante las rutas touchfeature de xiaomi';
+
+  @override
+  String get networking => 'Red';
+
+  @override
+  String get networkTweaks => 'Ajustes de red';
+
+  @override
+  String get networkTweaksSubtitle => 'Configuración de red';
+
+  @override
+  String get networkTweaksOn => 'Activado';
+
+  @override
+  String get networkTweaksOff => 'Desactivado';
+
+  @override
+  String get networkTweaksOnDesc => 'Activar las optimizaciones de red';
+
+  @override
+  String get networkTweaksOffDesc => 'Desactivar las optimizaciones de red';
+
+  @override
+  String get networkTweaksFailed => 'No se pudieron cambiar los ajustes de red';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get batteryConditionExcellent => 'Excelente estado';
+
+  @override
+  String get batteryConditionGood => 'Buen estado';
+
+  @override
+  String get batteryConditionModerate => 'Desgaste moderado';
+
+  @override
+  String get batteryConditionHeavy => 'Desgaste significativo';
+
+  @override
+  String get batteryCycleNew => 'Nuevo';
+
+  @override
+  String get batteryCycleExcellent => 'Excelente';
+
+  @override
+  String get batteryCycleNormal => 'Normal';
+
+  @override
+  String get batteryCycleHeavy => 'Uso prolongado';
+
+  @override
+  String get batteryDesignBadge => 'Diseño';
+
+  @override
+  String get chargePresetTurboDesc => '67W Ilimitada';
+
+  @override
+  String get chargePresetFast => 'Rápida';
+
+  @override
+  String get chargePresetBalanced => 'Equilibrada';
+
+  @override
+  String get chargePresetNight => 'Nocturna';
+
+  @override
+  String get batteryStatusFastCharge => 'Carga Rápida';
+
+  @override
+  String batteryStatusCareProtected(String pct) {
+    return 'Carga Protegida ($pct%)';
+  }
+
+  @override
+  String get batteryStatusCharging => 'Cargando';
+
+  @override
+  String get batteryStatusCharged => 'Cargada (100%)';
+
+  @override
+  String get batteryStatusDischarging => 'Descargando';
+
+  @override
+  String get batteryMetricCharge => 'Carga';
+
+  @override
+  String get batteryMetricDraw => 'Consumo';
+
+  @override
+  String get bypassBannerHardware =>
+      'Alimentación directa por cable (Bypass activo). La celda descansa.';
+
+  @override
+  String get bypassBannerFastCharge =>
+      'Carga rápida en juegos activa (límite térmico anulado).';
+
+  @override
+  String careSuspendedBanner(String pct) {
+    return 'Carga suspendida por protección de salud ($pct% alcanzado).';
+  }
+
+  @override
+  String get batteryFullBanner => 'Batería completamente cargada (100%)';
+
+  @override
+  String etaToCutoffHm(String hours, String minutes, String pct) {
+    return '~$hoursh $minutesm hasta corte ($pct%)';
+  }
+
+  @override
+  String etaToCutoffMin(String minutes, String pct) {
+    return '~$minutes min hasta corte ($pct%)';
+  }
+
+  @override
+  String etaToHundredHm(String hours, String minutes) {
+    return '~$hoursh $minutesm para 100%';
+  }
+
+  @override
+  String etaToHundredMin(String minutes) {
+    return '~$minutes min para 100%';
+  }
+
+  @override
+  String etaToFullHm(String hours, String minutes) {
+    return '~$hoursh $minutesm para carga completa';
+  }
+
+  @override
+  String etaToFullMin(String minutes) {
+    return '~$minutes min para carga completa';
+  }
+
+  @override
+  String runtimeLeftHm(String hours, String minutes) {
+    return '~$hours h $minutes m de autonomía restante';
+  }
+
+  @override
+  String runtimeLeftMin(String minutes) {
+    return '~$minutes m de autonomía restante';
+  }
+
+  @override
+  String batteryDrawMa(String ma) {
+    return 'Consumo: $ma mA';
+  }
+
+  @override
+  String get batteryIdleBanner => 'Batería en reposo / Consumo mínimo';
+
+  @override
+  String get thermalProtectionActive => 'Protección Térmica Activa (OEM)';
+
+  @override
+  String get thermalThrottlingDisabled =>
+      'Throttling Desactivado (Máximo Rendimiento)';
+
+  @override
+  String get thermalProtectionActiveDesc =>
+      'Los servicios térmicos del sistema (mi_thermald) regulan la temperatura. Si el equipo se calienta, limitarán la velocidad de carga, brillo o FPS.';
+
+  @override
+  String get thermalThrottlingDisabledDesc =>
+      'Servicios térmicos del sistema deshabilitados. Previene caídas forzadas de FPS y permite la máxima tasa de carga sin estrangulamiento térmico de software.';
+
+  @override
+  String get chargePresetTurbo => 'Turbo / Máx';
 }

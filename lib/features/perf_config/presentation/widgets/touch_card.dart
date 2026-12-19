@@ -4,20 +4,20 @@ import 'package:manager/core/design/design.dart';
 import 'package:manager/l10n/l10n.dart';
 import 'package:manager/features/perf_config/presentation/widgets/section_card.dart';
 
-/// Hardware Touch & Digitizer Booster card — Game Mode & 480Hz/2160Hz sample rate
+/// Touch Booster card — Increased Touch Response and Max Touch Response
 class TouchCard extends StatelessWidget {
-  final bool gameMode;
-  final bool thpSmooth;
+  final bool increasedTouch;
+  final bool maxTouch;
   final Color color;
   final void Function({
-    required bool gameMode,
-    required bool thpSmooth,
+    required bool increasedTouch,
+    required bool maxTouch,
   }) onChanged;
 
   const TouchCard({
     super.key,
-    required this.gameMode,
-    required this.thpSmooth,
+    required this.increasedTouch,
+    required this.maxTouch,
     required this.color,
     required this.onChanged,
   });
@@ -34,15 +34,15 @@ class TouchCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Switch 1: Game Mode & 480Hz Report Rate ───────────────────────
+          // ── Switch 1: Increased Touch Response ────────────────────────────
           _buildSwitchRow(
             context: context,
-            title: context.l10n.touchGameMode,
-            subtitle: context.l10n.touchGameModeDesc,
-            value: gameMode,
+            title: context.l10n.touchIncreasedTitle,
+            subtitle: context.l10n.touchIncreasedDesc,
+            value: increasedTouch,
             onChanged: (v) => onChanged(
-              gameMode: v,
-              thpSmooth: thpSmooth,
+              increasedTouch: v,
+              maxTouch: maxTouch,
             ),
           ),
 
@@ -50,15 +50,15 @@ class TouchCard extends StatelessWidget {
           Divider(color: cs.outlineVariant.withValues(alpha: 0.35)),
           const SizedBox(height: AppConstants.spacing12),
 
-          // ── Switch 2: Host Processing (THP) Smoothing ─────────────────────
+          // ── Switch 2: Max Touch Response ──────────────────────────────────
           _buildSwitchRow(
             context: context,
-            title: context.l10n.touchThpSmooth,
-            subtitle: context.l10n.touchThpSmoothDesc,
-            value: thpSmooth,
+            title: context.l10n.touchMaxTitle,
+            subtitle: context.l10n.touchMaxDesc,
+            value: maxTouch,
             onChanged: (v) => onChanged(
-              gameMode: gameMode,
-              thpSmooth: v,
+              increasedTouch: increasedTouch,
+              maxTouch: v,
             ),
           ),
         ],

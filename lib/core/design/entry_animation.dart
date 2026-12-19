@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Mixin para animaciones de entrada
+/// Mixin for entry animations
 mixin EntryAnimationMixin<T extends StatefulWidget> on State<T>, TickerProvider {
   late AnimationController animationController;
   late Animation<double> fadeAnimation;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:manager/core/design/tokens.dart';
 
-/// Widget base para Cards
+/// Base widget for cards
 class AppCard extends StatelessWidget {
   final Widget child;
   final Color? borderColor;
@@ -50,7 +50,7 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// Widget para contenedor de íconos
+/// Icon container widget
 class IconContainer extends StatelessWidget {
   final IconData icon;
   final Color color;
@@ -86,7 +86,7 @@ class IconContainer extends StatelessWidget {
   }
 }
 
-/// Widget para secciones con header
+/// Section widget with a header
 class SectionHeader extends StatelessWidget {
   final String title;
   final IconData? icon;

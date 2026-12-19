@@ -223,7 +223,8 @@ class AppProfileItem extends StatelessWidget {
             dirs.chargeBypass == true ||
             dirs.disableThermal == true ||
             dirs.fps != null ||
-            dirs.touchGameMode == true ||
+            dirs.increasedTouch == true ||
+            dirs.maxTouch == true ||
             dirs.renderBoost == 1 ||
             (dirs.gentleCharge != null && dirs.gentleCharge! > 0));
 
@@ -365,7 +366,8 @@ class AppProfileItem extends StatelessWidget {
               ],
             ),
           ),
-        if (currentDirectives?.touchGameMode == true)
+        if (currentDirectives?.increasedTouch == true ||
+            currentDirectives?.maxTouch == true)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
             decoration: BoxDecoration(

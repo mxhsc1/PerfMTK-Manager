@@ -5,6 +5,7 @@ abstract final class PerfMtkPaths {
   static const String deviceConf = '$configDir/device.conf';
   static const String profilesDir = '$configDir/profiles';
   static const String backupsDir = '$configDir/backups';
+  static const String extConf = '$configDir/ext.conf';
   static const String appProfilesConf = '$configDir/app_profiles.conf';
   static const String appProfilesFallbackConf = '/data/local/app_profiles.conf';
   static const String binary = '$moduleDir/system/bin/perfmtk';

@@ -78,7 +78,9 @@ com.whatsapp=powersave;uclamp_max=40
     expect(wuwa.directives.renderBoost, 1);
     expect(wuwa.directives.fps, 120);
     expect(wuwa.directives.disableThermal, isTrue);
-    expect(wuwa.directives.touchGameMode, isTrue);
+    // `touch=game` is read as Increased Touch Response
+    expect(wuwa.directives.increasedTouch, isTrue);
+    expect(wuwa.directives.maxTouch, isNull);
 
     final whatsapp = config.entries['com.whatsapp'];
     expect(whatsapp, isNotNull);
@@ -96,7 +98,8 @@ com.whatsapp=powersave;uclamp_max=40
     expect(shell.content, contains('render_boost=1'));
     expect(shell.content, contains('fps=120'));
     expect(shell.content, contains('thermal=off'));
-    expect(shell.content, contains('touch=game'));
+    expect(shell.content, contains('inctouch=on'));
+    expect(shell.content, isNot(contains('touch=game')));
   });
 }
 

@@ -3,8 +3,8 @@ import 'package:manager/core/design/design.dart';
 import 'package:manager/features/system/data/models/profile.dart';
 import 'package:manager/l10n/l10n.dart';
 
-/// Utilidad centralizada para propiedades visuales de perfiles.
-/// Elimina la lógica duplicada que existía en 5+ widgets.
+/// Central helper for profile visual properties.
+/// Removes logic that used to be duplicated across 5+ widgets.
 abstract final class ProfileUtils {
   static String nameFor(BuildContext context, ProfileType profile) {
     final l = context.l10n;

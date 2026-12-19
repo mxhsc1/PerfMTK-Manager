@@ -5,7 +5,7 @@ import 'package:manager/core/platform/perfmtk_paths.dart';
 import 'package:manager/features/system/data/models/profile.dart';
 import 'package:manager/features/system/data/models/system_state.dart';
 
-/// Interface del repositorio del sistema
+/// System repository interface
 abstract class SystemRepository {
   Future<SystemState> getSystemState();
   Future<ProfileType> getCurrentProfile();
@@ -17,7 +17,7 @@ abstract class SystemRepository {
   Future<void> setChargeCurrentLimit(int ma);
 }
 
-/// Implementación del repositorio
+/// Repository implementation
 class SystemRepositoryImpl implements SystemRepository {
   static const String _tag = 'SystemRepository';
 

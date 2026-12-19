@@ -5,7 +5,9 @@ import 'package:manager/features/settings/presentation/widgets/about_dialog.dart
 import 'package:manager/core/design/theme_provider.dart';
 import 'package:manager/l10n/l10n.dart';
 import 'package:manager/core/design/design.dart';
+import 'package:manager/features/network/presentation/network_tweaks_provider.dart';
 import 'package:manager/features/settings/presentation/widgets/language_selection_sheet.dart';
+import 'package:manager/features/settings/presentation/widgets/network_tweaks_sheet.dart';
 import 'package:manager/features/settings/presentation/widgets/theme_selection_sheet.dart';
 import 'package:go_router/go_router.dart';
 import 'package:manager/app/routes.dart';
@@ -92,6 +94,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                   context,
                   children: [
                     _buildBackupTile(context),
+                  ],
+                ),
+                const SizedBox(height: AppConstants.spacing24),
+                SectionHeader(
+                  title: context.l10n.networking,
+                  icon: Icons.wifi_rounded,
+                ),
+                const SizedBox(height: AppConstants.spacing12),
+                _buildSettingsCard(
+                  context,
+                  children: [
+                    _buildNetworkTile(context),
                   ],
                 ),
                 const SizedBox(height: AppConstants.spacing24),
@@ -283,6 +297,52 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     );
   }
 
+  Widget _buildNetworkTile(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
+        onTap: () => _showNetworkDialog(context),
+        child: Padding(
+          padding: AppConstants.paddingNormal,
+          child: Row(
+            children: [
+              IconContainer(
+                icon: Icons.wifi_rounded,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: AppConstants.spacing16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.l10n.networkTweaks,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: AppConstants.spacing4),
+                    Text(
+                      context.l10n.networkTweaksSubtitle,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildAboutTile(BuildContext context) {
     return Material(
       color: Colors.transparent,
@@ -387,6 +447,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           ref.read(localeProvider.notifier).setLanguage(languageCode);
           Navigator.of(context).pop();
         },
+      ),
+    );
+  }
+
+  void _showNetworkDialog(BuildContext context) {
+    HapticFeedback.mediumImpact();
+    final messenger = ScaffoldMessenger.of(context);
+    final errorColor = Theme.of(context).colorScheme.error;
+    final failedText = context.l10n.networkTweaksFailed;
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheetContext) => Consumer(
+        builder: (context, sheetRef, _) => NetworkTweaksSheet(
+          enabled: sheetRef.watch(networkTweaksProvider).value ?? false,
+          onSelected: (enabled) async {
+            Navigator.of(sheetContext).pop();
+            // The screen's ref outlives the sheet, so it is safe after pop().
+            try {
+              await ref
+                  .read(networkTweaksProvider.notifier)
+                  .setEnabled(enabled);
+            } on Exception catch (_) {
+              messenger
+                ..clearSnackBars()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(failedText),
+                    backgroundColor: errorColor,
+                  ),
+                );
+            }
+          },
+        ),
       ),
     );
   }

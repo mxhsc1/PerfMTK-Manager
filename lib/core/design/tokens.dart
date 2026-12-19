@@ -29,7 +29,7 @@ class AppConstants {
   static const double elevationMedium = 3.0;
   static const double elevationLarge = 8.0;
 
-  // Tamaños de iconos
+  // Icon sizes
   static const double iconSizeSmall = 18.0;
   static const double iconSizeMedium = 20.0;
   static const double iconSizeNormal = 24.0;
@@ -45,7 +45,7 @@ class AppConstants {
   static const double opacityBorder = 0.2;
   static const double opacityShadow = 0.05;
 
-  // Duración de animaciones
+  // Animation durations
   static const Duration animationFast = Duration(milliseconds: 200);
   static const Duration animationNormal = Duration(milliseconds: 300);
   static const Duration animationSlow = Duration(milliseconds: 400);
@@ -67,7 +67,7 @@ class AppConstants {
   static const double spacing80 = 80.0;
 }
 
-/// Extension methods para aplicar opacidad
+/// Extension methods for applying opacity
 extension ColorOpacity on Color {
   Color get disabled => withValues(alpha: AppConstants.opacityDisabled);
   Color get subtle => withValues(alpha: AppConstants.opacitySubtle);

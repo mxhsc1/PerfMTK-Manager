@@ -17,7 +17,7 @@ class AppProfileEntryData {
   });
 }
 
-/// Interface del repositorio de configuración
+/// Configuration repository interface
 abstract class ConfigRepository {
   Future<bool> configExists();
   Future<ConfigData> loadConfig();
@@ -89,7 +89,7 @@ class ConfigRepositoryImpl implements ConfigRepository {
     }
   }
 
-  /// Lee y parsea el archivo de configuración
+  /// Reads and parses the configuration file
   @override
   Future<ConfigData> loadConfig() async {
     try {

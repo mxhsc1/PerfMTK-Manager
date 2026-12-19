@@ -435,27 +435,30 @@ class ChargeThermalConfig {
 // ── TOUCH (Digitizer Booster) config ──────────────────────────────────────────
 
 class TouchConfig {
-  final bool gameMode;
-  final bool thpSmooth;
+  /// Increased Touch Response: touchfeature HAL modes 0-7 + 480Hz touch IC rate.
+  final bool increasedTouch;
+
+  /// Max Touch Response: Xiaomi touchfeature switch 10002.
+  final bool maxTouch;
   final int touchDownThreshold;
   final int touchMoveThreshold;
 
   const TouchConfig({
-    this.gameMode = false,
-    this.thpSmooth = false,
+    this.increasedTouch = false,
+    this.maxTouch = false,
     this.touchDownThreshold = 0,
     this.touchMoveThreshold = 0,
   });
 
   TouchConfig copyWith({
-    bool? gameMode,
-    bool? thpSmooth,
+    bool? increasedTouch,
+    bool? maxTouch,
     int? touchDownThreshold,
     int? touchMoveThreshold,
   }) {
     return TouchConfig(
-      gameMode: gameMode ?? this.gameMode,
-      thpSmooth: thpSmooth ?? this.thpSmooth,
+      increasedTouch: increasedTouch ?? this.increasedTouch,
+      maxTouch: maxTouch ?? this.maxTouch,
       touchDownThreshold: touchDownThreshold ?? this.touchDownThreshold,
       touchMoveThreshold: touchMoveThreshold ?? this.touchMoveThreshold,
     );

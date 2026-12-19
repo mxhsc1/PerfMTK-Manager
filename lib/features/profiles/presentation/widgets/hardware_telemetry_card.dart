@@ -119,17 +119,17 @@ class HardwareTelemetryCard extends StatelessWidget {
           Divider(height: 1, color: cs.outlineVariant.withValues(alpha: 0.20)),
           const SizedBox(height: AppConstants.spacing14),
 
-          // ── Riel 1: Clústeres de CPU (Tacómetros LED) ─────────────────
+          // ── Rail 1: CPU clusters (LED tachometers) ─────────────────
           if (state.cpuClusters.isNotEmpty) ...[
             _buildCpuClusterSection(context),
             const SizedBox(height: AppConstants.spacing14),
           ],
 
-          // ── Riel 2: Motor Gráfico & Bus DRAM (Tacómetros LED) ────────
+          // ── Rail 2: GPU & DRAM bus (LED tachometers) ────────
           _buildGpuAndDramSection(context),
           const SizedBox(height: AppConstants.spacing14),
 
-          // ── Riel 3: Núcleo Térmico & Smart Bypass ─────────────────────
+          // ── Rail 3: Thermal core & Smart Bypass ─────────────────────
           _buildThermalAndPowerSection(context),
         ],
       ),

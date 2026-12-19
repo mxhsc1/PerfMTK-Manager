@@ -28,27 +28,27 @@ class BatteryHealthCard extends StatelessWidget {
     String healthStatusText;
     if (soh >= 85) {
       healthColor = AppPalette.neonGreen; // Vivid Green
-      healthStatusText = 'Excelente estado';
+      healthStatusText = context.l10n.batteryConditionExcellent;
     } else if (soh >= 75) {
       healthColor = context.perfColors.accent; // Blue
-      healthStatusText = 'Buen estado';
+      healthStatusText = context.l10n.batteryConditionGood;
     } else if (soh >= 65) {
       healthColor = AppPalette.neonAmber; // Amber
-      healthStatusText = 'Desgaste moderado';
+      healthStatusText = context.l10n.batteryConditionModerate;
     } else {
       healthColor = AppPalette.neonRed; // Red / Orange
-      healthStatusText = 'Desgaste significativo';
+      healthStatusText = context.l10n.batteryConditionHeavy;
     }
 
     String cycleBadgeText;
     if (cycles <= 0) {
-      cycleBadgeText = 'Nuevo';
+      cycleBadgeText = context.l10n.batteryCycleNew;
     } else if (cycles < 300) {
-      cycleBadgeText = 'Excelente';
+      cycleBadgeText = context.l10n.batteryCycleExcellent;
     } else if (cycles < 700) {
-      cycleBadgeText = 'Normal';
+      cycleBadgeText = context.l10n.batteryCycleNormal;
     } else {
-      cycleBadgeText = 'Uso Prolongado';
+      cycleBadgeText = context.l10n.batteryCycleHeavy;
     }
 
     return Container(
@@ -203,7 +203,7 @@ class BatteryHealthCard extends StatelessWidget {
                 child: _HealthMetricTile(
                   label: context.l10n.batteryDesignCapacity,
                   value: '$designMah mAh',
-                  badge: 'Diseño',
+                  badge: context.l10n.batteryDesignBadge,
                   icon: Icons.precision_manufacturing_rounded,
                   iconColor: AppPalette.neonAmber,
                 ),

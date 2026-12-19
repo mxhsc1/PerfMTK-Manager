@@ -4,6 +4,7 @@ import 'package:manager/core/design/design.dart';
 class SelectionTile extends StatelessWidget {
   final IconData? icon;
   final String? iconText;
+  final TextStyle? iconTextStyle;
   final Color? iconColor;
   final String title;
   final String? subtitle;
@@ -14,6 +15,7 @@ class SelectionTile extends StatelessWidget {
     super.key,
     this.icon,
     this.iconText,
+    this.iconTextStyle,
     this.iconColor,
     required this.title,
     this.subtitle,
@@ -95,7 +97,8 @@ class SelectionTile extends StatelessWidget {
                             )
                           : Text(
                               iconText!,
-                              style: const TextStyle(fontSize: 20),
+                              style: iconTextStyle ??
+                                  const TextStyle(fontSize: 20),
                             ),
                     ),
                   ),

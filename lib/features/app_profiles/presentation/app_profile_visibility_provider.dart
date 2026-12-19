@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:manager/core/providers/shared_preferences_provider.dart';
 import 'package:manager/features/app_profiles/presentation/config_repository_provider.dart';
 
-/// Provider que controla la visibilidad de la pestaña App Profiles.
+/// Provider that controls the visibility of the App Profiles tab.
 final appProfileVisibilityProvider =
     AsyncNotifierProvider<AppProfileVisibilityNotifier, bool>(
       AppProfileVisibilityNotifier.new,

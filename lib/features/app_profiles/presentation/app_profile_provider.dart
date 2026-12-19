@@ -43,7 +43,7 @@ class AppProfileState {
   }
 }
 
-/// Provider del estado de la configuración de app profiles.
+/// App profiles configuration state provider.
 final appProfileProvider =
     AsyncNotifierProvider<AppProfileNotifier, AppProfileState>(
       AppProfileNotifier.new,
@@ -87,7 +87,7 @@ class AppProfileNotifier extends AsyncNotifier<AppProfileState> {
     );
   }
 
-  /// Actualiza el perfil de una app específica (optimistic update)
+  /// Updates the profile of a specific app (optimistic update)
   Future<void> setAppProfile(
     String packageName,
     ProfileType? profile, {
@@ -115,7 +115,7 @@ class AppProfileNotifier extends AsyncNotifier<AppProfileState> {
     );
   }
 
-  /// Actualiza el perfil por defecto
+  /// Updates the default profile
   Future<void> setDefaultProfile(ProfileType profile) async {
     final current = state.requireValue;
     await _persistOptimistic(
@@ -124,7 +124,7 @@ class AppProfileNotifier extends AsyncNotifier<AppProfileState> {
     );
   }
 
-  /// Actualiza el perfil de pantalla apagada
+  /// Updates the screen-off profile
   Future<void> setScreenOffProfile(ProfileType profile) async {
     final current = state.requireValue;
     await _persistOptimistic(
@@ -133,7 +133,7 @@ class AppProfileNotifier extends AsyncNotifier<AppProfileState> {
     );
   }
 
-  /// Actualiza el debounce de cambio de app
+  /// Updates the app-switch debounce
   Future<void> setDebounceMs(int ms) async {
     final current = state.requireValue;
     final clamped = ms.clamp(500, 10000);
@@ -182,20 +182,20 @@ class AppProfileNotifier extends AsyncNotifier<AppProfileState> {
         ),
   };
 
-  /// Cambia si se muestran apps del sistema y recarga la lista
+  /// Toggles whether system apps are shown and reloads the list
   Future<void> toggleSystemApps(bool include) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() => _load(includeSystemApps: include));
   }
 
-  /// Recarga la lista de apps instaladas
+  /// Reloads the list of installed apps
   Future<void> reloadInstalledApps() async {
     final include = state.value?.includeSystemApps ?? false;
     state = const AsyncLoading();
     state = await AsyncValue.guard(() => _load(includeSystemApps: include));
   }
 
-  /// Elimina la configuración y oculta la pestaña App Profiles
+  /// Removes the configuration and hides the App Profiles tab
   Future<void> deleteConfiguration() async {
     await _repository.deleteConfig();
     await ref.read(appProfileVisibilityProvider.notifier).hide();
@@ -203,7 +203,7 @@ class AppProfileNotifier extends AsyncNotifier<AppProfileState> {
     state = await AsyncValue.guard(() => _load(includeSystemApps: false));
   }
 
-  /// Expone si existe configuración en disco
+  /// Exposes whether a configuration exists on disk
   bool get hasConfig => state.value?.configExists ?? false;
 }
 

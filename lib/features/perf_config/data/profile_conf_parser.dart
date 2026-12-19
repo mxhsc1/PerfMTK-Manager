@@ -162,6 +162,8 @@ class ProfileConfParser {
     collectExtra('TOUCH', touch, const {
       'GAME_MODE',
       'THP_SMOOTH',
+      'INCREASED_TOUCH',
+      'MAX_TOUCH',
       'TOUCH_DOWN_THRESHOLD',
       'TOUCH_DOWNTHD',
       'TOUCH_MOVE_THRESHOLD',
@@ -211,12 +213,12 @@ class ProfileConfParser {
       display['REFRESH_RATE'] ?? display['FPS'] ?? '',
     ) ?? 0;
 
-    final touchGameMode =
-        touch['GAME_MODE']?.toLowerCase() == 'true' ||
-        touch['GAME_MODE'] == '1';
-    final touchThpSmooth =
-        touch['THP_SMOOTH']?.toLowerCase() == 'true' ||
-        touch['THP_SMOOTH'] == '1';
+    bool touchFlag(String? v) => v?.toLowerCase() == 'true' || v == '1';
+    // GAME_MODE is the old name of INCREASED_TOUCH and only counts when the new key is missing.
+    final touchIncreased = touch.containsKey('INCREASED_TOUCH')
+        ? touchFlag(touch['INCREASED_TOUCH'])
+        : touchFlag(touch['GAME_MODE']);
+    final touchMax = touchFlag(touch['MAX_TOUCH']);
 
     return ProfileConfig(
       cpu: CpuConfig(
@@ -301,8 +303,8 @@ class ProfileConfParser {
       ),
       refreshRate: refreshRate,
       touch: TouchConfig(
-        gameMode: touchGameMode,
-        thpSmooth: touchThpSmooth,
+        increasedTouch: touchIncreased,
+        maxTouch: touchMax,
         touchDownThreshold: int.tryParse(
           touch['TOUCH_DOWN_THRESHOLD'] ?? touch['TOUCH_DOWNTHD'] ?? '',
         ) ?? 0,
@@ -611,8 +613,11 @@ class ProfileConfParser {
     b
       ..writeln()
       ..writeln('[TOUCH]')
-      ..writeln('GAME_MODE=${c.touch.gameMode}')
-      ..writeln('THP_SMOOTH=${c.touch.thpSmooth}')
+      // the daemon's own game mode / THP smoothing stay off; perfmtk-ext.sh reads the two keys below
+      ..writeln('GAME_MODE=false')
+      ..writeln('THP_SMOOTH=false')
+      ..writeln('INCREASED_TOUCH=${c.touch.increasedTouch}')
+      ..writeln('MAX_TOUCH=${c.touch.maxTouch}')
       ..writeln('TOUCH_DOWN_THRESHOLD=${c.touch.touchDownThreshold}')
       ..writeln('TOUCH_MOVE_THRESHOLD=${c.touch.touchMoveThreshold}');
     writeExtraKeys('TOUCH');

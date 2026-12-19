@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:manager/core/providers/shared_preferences_provider.dart';
 
-// Provider principal del ThemeMode
+// Main ThemeMode provider
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
   ThemeModeNotifier.new,
 );
@@ -57,7 +57,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   }
 }
 
-// Provider derivado para obtener si está en modo oscuro
+// Derived provider that tells whether dark mode is active
 final isDarkModeProvider = Provider<bool>((ref) {
   final themeMode = ref.watch(themeModeProvider);
   final brightness =

@@ -59,11 +59,11 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 1. Banner de Estado Activo
+                  // 1. Active state banner
                   const _ActiveProfileBanner(),
                   const SizedBox(height: AppConstants.spacing20),
 
-                  // 2. Selector Táctil de Perfiles 2x2
+                  // 2. Touch profile selector (2x2)
                   _buildSectionHeader(
                     context,
                     context.l10n.switchProfileHeader,
@@ -72,7 +72,7 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
                   _ProfileGridSection(onSelectProfile: _setProfile),
                   const SizedBox(height: AppConstants.spacing20),
 
-                  // 3. Monitor de Hardware en Vivo
+                  // 3. Live hardware monitor
                   const _HardwareTelemetrySection(),
                   const SizedBox(
                     height: AppConstants.spacing80 + AppConstants.spacing16,
